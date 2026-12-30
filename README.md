@@ -4,6 +4,8 @@ Coach sportif virtuel (Projet semestriel 4, Sujet 5 : Landmark Tracking).
 L'application suit les points du corps dans une vidéo ou à la webcam, reconnaît
 l'exercice (**squat, push-up, biceps curl**), compte les répétitions et donne des conseils.
 
+**Réalisé par :** Emna Mkhinini et Ines Hmila. **Encadrante :** Dr. Ing. Rihab Laajili.
+
 ## Installation (Python 3.12, Windows)
 
 ```powershell

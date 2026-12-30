@@ -1,11 +1,33 @@
 # Documentation technique : Smart Gym Assistant
 
+**Réalisé par :** Emna Mkhinini et Ines Hmila  
+**Encadrante :** Dr. Ing. Rihab Laajili  
+**Projet semestriel 4, Sujet 5 : Landmark Tracking**, 5ème année Génie Informatique DS, 2026-2027  
+**Code :** https://github.com/emna-mkhinini/smart-gym-assistant
+
 ## 1. Problématique
 Une personne qui s'entraîne seule n'a pas de retour sur ses mouvements. L'application
 compte ses répétitions et signale les erreurs simples, avec une seule caméra.
 
+Les points du corps ne sont donc pas seulement affichés : ils servent à reconnaître
+l'exercice, à compter et à conseiller.
+
 ## 2. Architecture
 `Vidéo / webcam → MediaPipe Pose → lissage → angles → reconnaissance + compteur → interface`
+
+| Étape | Fichier | Entrée → sortie |
+|---|---|---|
+| Points et lissage | `pose.py` | image → points du corps en 2D et en 3D |
+| Angles | `angles.py` | points → angles du coude, du genou, du dos, du corps |
+| Logique métier | `exercises.py` | angles → exercice, phase, répétitions, conseils |
+| Vidéo | `video.py` | vidéo → vidéo annotée et liste des répétitions |
+| Interface | `app.py` | vidéo ou webcam → affichage, bilan, export CSV |
+| Évaluation | `evaluate.py` | vidéos annotées → tableaux dans `resultats/` |
+
+Les vidéos sont analysées à 15 images par seconde, avec un plus grand côté de 720 pixels
+au maximum, pour réduire le temps de calcul.
+
+**Outils** : Python 3.12, MediaPipe 0.10.21, OpenCV 4.11, NumPy 1.26, Streamlit 1.60.
 
 ## 3. Choix du modèle
 
@@ -81,6 +103,17 @@ nouveau jeu de test a été constitué.
 Avec 4 vidéos, le test donne une indication, pas une preuve. La MAE du test vient d'une seule
 vidéo (0 au lieu de 16). L'écart entre les versions avec et sans lissage tient à une répétition.
 
+Détail du test (avec lissage) :
+
+| Vidéo | Réel | Compté | Résultat |
+|---|---|---|---|
+| `pushup_test1` | 16 | 0 | Raté |
+| `pushup_test2` | 6 | 6 | Exact |
+| `pushup_test3` | 4 | 4 | Exact |
+| `squat_test1` | 5 | 5 | Exact |
+
+Les 13 tests unitaires (`tests/`) vérifient la logique avec des angles simulés.
+
 ### Analyse des erreurs
 - `pushup_test1` (0 au lieu de 16) et `pushup_web4` (0 au lieu de 5) : la caméra est en biais,
   le coude se plie vers elle ou à l'opposé, et l'angle mesuré reste presque droit.
@@ -93,3 +126,11 @@ vidéo (0 au lieu de 16). L'écart entre les versions avec et sans lissage tient
 - Une seule personne à la fois.
 - Un curl compte le bras le plus visible ; les bras alternés ne sont pas gérés.
 - Les conseils sont simples et ne remplacent pas un coach.
+
+## 8. Conclusion
+L'application reconnaît trois exercices, compte les répétitions et donne un conseil après
+chacune. Elle compte juste 3 vidéos de test sur 4 et fonctionne mieux quand la caméra est de
+profil.
+
+Pistes d'amélioration : tester plus de vidéos, surtout des curls, mesurer YOLO-Pose sur les
+mêmes vidéos et prévenir l'utilisateur quand la caméra est mal placée.
