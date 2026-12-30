@@ -32,9 +32,10 @@ et après l'exercice.
 | `angles.py` | Calcul des angles du coude, du genou, du dos... |
 | `exercises.py` | Reconnaissance, compteur, conseils. **Les seuils sont ici** |
 | `video.py` | Applique les étapes à toute une vidéo |
+| `objectif.py` | Compare les répétitions à l'objectif choisi |
 | `app.py` | Interface Streamlit |
 | `evaluate.py` | Mesure des performances |
-| `tests/` | Tests de la logique avec des angles simulés |
+| `tests/` | Tests du comptage (angles simulés) et de l'objectif |
 
 ## Évaluation
 
@@ -70,6 +71,7 @@ Sur nos 2 vidéos de squat (`--split binome`) : 1 sur 3 et 3 sur 3, après corre
 
 Les vidéos ne sont pas dans le dépôt : voir `data/SOURCES.md` pour les télécharger.
 Analyse des erreurs et limites : `docs/documentation.md`.
+Mode d'emploi de l'application : `docs/guide_utilisation.md`.
 
 ## Tests
 
