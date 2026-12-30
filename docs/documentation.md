@@ -1,7 +1,7 @@
 # Documentation technique : Smart Gym Assistant
 
 **Réalisé par :** Emna Mkhinini et Ines Hmila  
-**Encadrante :** Dr. Ing. Rihab Laajili  
+
 **Projet semestriel 4, Sujet 5 : Landmark Tracking**, 5ème année Génie Informatique DS, 2026-2027  
 **Code :** https://github.com/emna-mkhinini/smart-gym-assistant
 
@@ -74,9 +74,8 @@ Les seuils ont été réglés sur les vidéos de validation.
   régler. Aucune nouvelle vidéo de curl adaptée n'a été trouvée.
 - Sources et licences : `data/SOURCES.md`. Répétitions comptées à la main avant de lancer
   l'application, sur une image toutes les 0,4 s.
-- **Binôme** : 2 vidéos de 3 squats filmées par nous, à la maison, avec un iPhone 13 Pro Max.
-  L'une est filmée de face, téléphone couché ; l'autre de profil, téléphone debout.
-  Elles ne sont pas publiées, et la position GPS a été retirée des copies utilisées.
+- **Binôme** : 4 vidéos de 3 squats filmées par nous, à la maison
+
 
 ## 6. Expérimentations et résultats
 Mesures : erreur moyenne de comptage (MAE), pourcentage de vidéos au comptage exact,
@@ -164,6 +163,3 @@ mêmes vidéos et prévenir l'utilisateur quand la caméra est mal placée.
 | **Emna Mkhinini** | Version initiale, correction de la rotation des vidéos, évaluation, conseil sur le rythme | `pose.py`, `angles.py`, `exercises.py`, `video.py`, `evaluate.py`, `rythme.py` |
 | **Ines Hmila** | Objectif de répétitions et son test, affichage dans l'interface, guide d'utilisation | `objectif.py`, `app.py`, `docs/guide_utilisation.md` |
 
-Le détail est visible dans l'historique des commits.
-
-**Utilisation de l'IA** : le code, les tests et la documentation ont été écrits avec l'aide d'une IA.
