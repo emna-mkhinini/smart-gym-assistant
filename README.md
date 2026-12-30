@@ -32,10 +32,11 @@ et après l'exercice.
 | `angles.py` | Calcul des angles du coude, du genou, du dos... |
 | `exercises.py` | Reconnaissance, compteur, conseils. **Les seuils sont ici** |
 | `video.py` | Applique les étapes à toute une vidéo |
+| `rythme.py` | Conseil si la répétition est trop rapide ou trop lente |
 | `objectif.py` | Compare les répétitions à l'objectif choisi |
 | `app.py` | Interface Streamlit |
 | `evaluate.py` | Mesure des performances |
-| `tests/` | Tests du comptage (angles simulés) et de l'objectif |
+| `tests/` | Tests du comptage (angles simulés), de l'objectif et du rythme |
 
 ## Évaluation
 

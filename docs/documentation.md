@@ -20,6 +20,7 @@ l'exercice, à compter et à conseiller.
 | Points et lissage | `pose.py` | image → points du corps en 2D et en 3D |
 | Angles | `angles.py` | points → angles du coude, du genou, du dos, du corps |
 | Logique métier | `exercises.py` | angles → exercice, phase, répétitions, conseils |
+| Rythme | `rythme.py` | durée d'une répétition → conseil |
 | Vidéo | `video.py` | vidéo → vidéo annotée et liste des répétitions |
 | Objectif | `objectif.py` | nombre de répétitions et objectif → message du bilan |
 | Interface | `app.py` | vidéo ou webcam → affichage, bilan, export CSV |
@@ -61,7 +62,9 @@ Pas de fine-tuning : le modèle détecte déjà les points du corps dont nous av
 | Push-up | coude | ≥ 140° | ≤ 120° | ≤ 100° | corps plié < 155° |
 | Biceps curl | coude | ≥ 140° | ≤ 75° | ≤ 55° | coude écarté > 40° |
 
-Une répétition de moins d'une seconde donne le conseil « Ralentissez le mouvement ».
+Une répétition de moins d'une seconde donne le conseil « Ralentissez le mouvement » ; plus de
+6 secondes, « Gardez un rythme régulier » (`rythme.py`). Ces deux limites sont choisies par bon
+sens, elles ne sont pas mesurées sur les vidéos.
 Un point caché pendant moins de 0,5 s ne remet pas le compteur à zéro.
 Les seuils ont été réglés sur les vidéos de validation.
 
@@ -114,8 +117,8 @@ Détail du test (avec lissage) :
 | `pushup_test3` | 4 | 4 | Exact |
 | `squat_test1` | 5 | 5 | Exact |
 
-Les 16 tests unitaires (`tests/`) vérifient la logique : 13 avec des angles simulés et 3 pour
-le message de l'objectif.
+Les 19 tests unitaires (`tests/`) vérifient la logique : 13 avec des angles simulés, 3 pour
+le message de l'objectif et 3 pour le rythme.
 
 ### Nos propres vidéos
 

@@ -4,6 +4,8 @@ Chaque exercice a un angle principal. Une répétition = l'angle part de
 "tendu", passe à "plié", puis revient à "tendu".
 """
 
+from rythme import conseil_rythme
+
 EXERCICES = {
     "Squat": {
         "angle": "genou", "tendu": 145, "plie": 110, "objectif": 90,
@@ -18,7 +20,6 @@ EXERCICES = {
         "conseil_objectif": "Montez la main plus haut",
     },
 }
-DUREE_MIN = 1.0  # secondes : en dessous, le mouvement est trop rapide
 PAUSE_MAX = 0.5  # secondes : on tolère un point caché pendant quelques images
 
 
@@ -99,8 +100,9 @@ class Compteur:
         conseils = [c for c, nb in self.erreurs.items() if nb >= 3]
         if self.angle_min > self.config["objectif"]:
             conseils.append(self.config["conseil_objectif"])
-        if duree < DUREE_MIN:
-            conseils.append("Ralentissez le mouvement")
+        rythme = conseil_rythme(duree)
+        if rythme:
+            conseils.append(rythme)
         repetition = {
             "Exercice": self.exercice,
             "Fin (s)": round(temps, 1),
