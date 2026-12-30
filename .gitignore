@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+data/videos/*
+!data/videos/.gitkeep
+resultats/*.mp4

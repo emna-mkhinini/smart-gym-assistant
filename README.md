@@ -1,0 +1,77 @@
+# 🏋️ Smart Gym Assistant
+
+Coach sportif virtuel (Projet semestriel 4, Sujet 5 : Landmark Tracking).
+L'application suit les points du corps dans une vidéo ou à la webcam, reconnaît
+l'exercice (**squat, push-up, biceps curl**), compte les répétitions et donne des conseils.
+
+## Installation (Python 3.12, Windows)
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+## Lancement
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Filmez **de profil**, une seule personne, corps entier visible.
+
+## Fonctionnement
+
+`image → points du corps → angles → phase (tendu / plié) → compteur + conseils`
+
+| Fichier | Rôle |
+|---|---|
+| `pose.py` | Détection et suivi des points (MediaPipe) + lissage |
+| `angles.py` | Calcul des angles du coude, du genou, du dos... |
+| `exercises.py` | Reconnaissance, compteur, conseils. **Les seuils sont ici** |
+| `video.py` | Applique les étapes à toute une vidéo |
+| `app.py` | Interface Streamlit |
+| `evaluate.py` | Mesure des performances |
+| `tests/` | Tests de la logique avec des angles simulés |
+
+## Évaluation
+
+1. Mettre les vidéos dans `data/videos/`.
+2. Ajouter une ligne par vidéo dans `data/annotations.csv` :
+
+```csv
+fichier,exercice,repetitions,personne,split
+squat_p1_01.mp4,Squat,10,p1,validation
+squat_p3_01.mp4,Squat,8,p3,test
+```
+
+`exercice` : `Squat`, `Push-up` ou `Biceps curl`. `split` : `validation` ou `test`.
+Une même personne ne doit pas être dans les deux splits.
+
+3. Lancer :
+
+```powershell
+.\.venv\Scripts\python.exe evaluate.py --split validation
+.\.venv\Scripts\python.exe evaluate.py --split test
+```
+
+Les résultats sont enregistrés dans `resultats/`.
+
+Résultats de validation (8 vidéos Mixkit, seuils réglés sur ces mêmes vidéos) :
+
+| Version | MAE | Comptage exact | Exercice reconnu |
+|---|---|---|---|
+| Sans lissage (baseline) | 0,25 | 75 % | 87,5 % |
+| Avec lissage (application) | 0,38 | 62,5 % | 87,5 % |
+
+Les vidéos ne sont pas dans le dépôt : voir `data/SOURCES.md` pour les télécharger.
+Analyse des erreurs et limites : `docs/documentation.md`.
+
+## Tests
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover tests
+```
+
+## Confidentialité
+
+Le traitement est fait en local. Les vidéos ne sont pas publiées sur GitHub (`.gitignore`).
