@@ -19,7 +19,8 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Filmez **de profil**, une seule personne, corps entier visible.
+Filmez **de profil**, une seule personne, corps entier visible. Restez debout une seconde avant
+et après l'exercice.
 
 ## Fonctionnement
 
@@ -46,7 +47,7 @@ squat_p1_01.mp4,Squat,10,p1,validation
 squat_p3_01.mp4,Squat,8,p3,test
 ```
 
-`exercice` : `Squat`, `Push-up` ou `Biceps curl`. `split` : `validation` ou `test`.
+`exercice` : `Squat`, `Push-up` ou `Biceps curl`. `split` : `validation`, `test` ou `binome`.
 Une même personne ne doit pas être dans les deux splits.
 
 3. Lancer :
@@ -64,6 +65,8 @@ Résultats de la version finale (avec lissage), sur des vidéos Mixkit :
 |---|---|---|---|
 | Validation (16 vidéos, seuils réglés dessus) | 1,12 | 75 % | 81,2 % |
 | Test (4 vidéos jamais utilisées, sans curl) | 4,00 | 75 % | 75 % |
+
+Sur nos 2 vidéos de squat (`--split binome`) : 1 sur 3 et 3 sur 3, après correction d'un bug de rotation.
 
 Les vidéos ne sont pas dans le dépôt : voir `data/SOURCES.md` pour les télécharger.
 Analyse des erreurs et limites : `docs/documentation.md`.

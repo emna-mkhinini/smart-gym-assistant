@@ -2,6 +2,7 @@
 
 Usage : python evaluate.py --split validation   (pour régler les seuils)
         python evaluate.py --split test         (une seule fois, à la fin)
+        python evaluate.py --split binome       (vidéos filmées par le binôme)
 """
 import argparse
 from concurrent.futures import ProcessPoolExecutor
@@ -32,7 +33,7 @@ def evaluer(annotations, lissage):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--split", choices=["validation", "test"], default="validation")
+    parser.add_argument("--split", choices=["validation", "test", "binome"], default="validation")
     split = parser.parse_args().split
 
     annotations = pd.read_csv("data/annotations.csv")

@@ -41,6 +41,8 @@ def analyser_video(chemin, exercice="Automatique", sortie=None, lissage=0.8, pro
     capture = cv2.VideoCapture(str(chemin))
     if not capture.isOpened():
         raise ValueError(f"Impossible d'ouvrir la vidéo : {chemin}")
+    # Un téléphone tenu debout enregistre une image couchée + une balise de rotation
+    capture.set(cv2.CAP_PROP_ORIENTATION_AUTO, 1)
     fps = capture.get(cv2.CAP_PROP_FPS) or 30
     nb_images = capture.get(cv2.CAP_PROP_FRAME_COUNT) or 1
     pas = max(1, round(fps / FPS_ANALYSE))

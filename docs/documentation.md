@@ -70,8 +70,9 @@ Les seuils ont été réglés sur les vidéos de validation.
   régler. Aucune nouvelle vidéo de curl adaptée n'a été trouvée.
 - Sources et licences : `data/SOURCES.md`. Répétitions comptées à la main avant de lancer
   l'application, sur une image toutes les 0,4 s.
-- **À COMPLÉTER** : vidéos filmées par le binôme (demandées par le cahier des charges, §4.4),
-  avec lieu, caméra et accord des personnes filmées.
+- **Binôme** : 2 vidéos de 3 squats filmées par nous, à la maison, avec un iPhone 13 Pro Max.
+  L'une est filmée de face, téléphone couché ; l'autre de profil, téléphone debout.
+  Elles ne sont pas publiées, et la position GPS a été retirée des copies utilisées.
 
 ## 6. Expérimentations et résultats
 Mesures : erreur moyenne de comptage (MAE), pourcentage de vidéos au comptage exact,
@@ -114,7 +115,21 @@ Détail du test (avec lissage) :
 
 Les 13 tests unitaires (`tests/`) vérifient la logique avec des angles simulés.
 
+### Nos propres vidéos
+
+| Vidéo | Réel | Première analyse | Après correction |
+|---|---|---|---|
+| `squat_binome1` (de face) | 3 | 1 | 1 |
+| `squat_binome2` (de profil, téléphone debout) | 3 | 0 | **3** |
+
+Ces vidéos ont révélé un bug : un téléphone tenu debout enregistre une image couchée avec une
+balise de rotation, que l'application ignorait. Elle est maintenant appliquée (`video.py`).
+Aucun seuil n'a été modifié. Comme `squat_binome2` a servi à trouver ce bug, son résultat
+corrigé n'est pas un test sur une vidéo inédite.
+
 ### Analyse des erreurs
+- `squat_binome1` (1 au lieu de 3) : la vidéo commence pendant le premier squat et s'arrête avant
+  la fin du dernier. Seul le squat du milieu est complet (tendu, plié, tendu).
 - `pushup_test1` (0 au lieu de 16) et `pushup_web4` (0 au lieu de 5) : la caméra est en biais,
   le coude se plie vers elle ou à l'opposé, et l'angle mesuré reste presque droit.
 - `pushup_web6` (0 au lieu de 11) : push-up filmé de face, le corps n'apparaît pas allongé.
@@ -122,6 +137,8 @@ Les 13 tests unitaires (`tests/`) vérifient la logique avec des angles simulés
 - `pushup_web5` (10 au lieu de 9) : le dernier mouvement, pour se relever, est compté.
 
 ## 7. Limites
+- Une répétition coupée au début ou à la fin de la vidéo peut ne pas être comptée : il faut rester
+  debout une seconde avant et après.
 - Push-up et curl : la caméra doit être de profil. Le squat est plus tolérant.
 - Une seule personne à la fois.
 - Un curl compte le bras le plus visible ; les bras alternés ne sont pas gérés.
