@@ -31,12 +31,12 @@ def afficher_resultats(image, coach):
 
 def analyser_image(image, suivi, coach, temps):
     """Traite une image ; utilisée pour les vidéos ET pour la webcam."""
-    points = suivi.traiter(image)
-    coach.mettre_a_jour(calculer_angles(points), temps)
+    points, points_3d = suivi.traiter(image)
+    coach.mettre_a_jour(calculer_angles(points, points_3d), temps)
     afficher_resultats(image, coach)
 
 
-def analyser_video(chemin, exercice="Automatique", sortie=None, lissage=0.6, progression=None):
+def analyser_video(chemin, exercice="Automatique", sortie=None, lissage=0.8, progression=None):
     """Analyse une vidéo entière et renvoie le coach avec ses résultats."""
     capture = cv2.VideoCapture(str(chemin))
     if not capture.isOpened():

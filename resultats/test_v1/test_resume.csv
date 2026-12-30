@@ -1,0 +1,3 @@
+﻿version,vidéos,erreur moyenne (MAE),comptage exact (%),exercice reconnu (%)
+sans_lissage,6,2.0,16.7,83.3
+avec_lissage,6,2.17,16.7,83.3

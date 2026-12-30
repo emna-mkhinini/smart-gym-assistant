@@ -21,9 +21,11 @@ Pas de fine-tuning : le modèle détecte déjà les points du corps dont nous av
 
 ## 4. Méthode
 - **Suivi temporel** : MediaPipe suit la personne d'une image à l'autre.
-- **Lissage** : `position = 0.6 × nouvelle + 0.4 × ancienne`, pour réduire les tremblements.
+- **Lissage** : `position = 0.8 × nouvelle + 0.2 × ancienne`, pour réduire les tremblements.
 - **Côté** : on utilise le côté du corps le plus visible.
 - **Angle** : angle entre deux segments, par produit scalaire. Bras tendu = 180°.
+  Le genou est mesuré en 3D (vu de face, un genou plié paraît droit en 2D) ; les autres angles
+  sont en 2D, où le coude donne une amplitude plus nette.
 - **Compteur** : tendu → plié → tendu = 1 répétition. Les deux seuils éloignés évitent
   de compter plusieurs fois le même mouvement.
 - **Reconnaissance** : un compteur par exercice tourne en parallèle, et n'avance que si la
@@ -32,7 +34,7 @@ Pas de fine-tuning : le modèle détecte déjà les points du corps dont nous av
 
 | Exercice | Angle | Tendu | Plié | Objectif | Erreur de posture |
 |---|---|---|---|---|---|
-| Squat | genou | ≥ 160° | ≤ 125° | ≤ 100° | dos penché > 50° |
+| Squat | genou (3D) | ≥ 145° | ≤ 110° | ≤ 90° | dos penché > 50° |
 | Push-up | coude | ≥ 140° | ≤ 120° | ≤ 100° | corps plié < 155° |
 | Biceps curl | coude | ≥ 140° | ≤ 75° | ≤ 55° | coude écarté > 40° |
 
@@ -41,38 +43,53 @@ Un point caché pendant moins de 0,5 s ne remet pas le compteur à zéro.
 Les seuils ont été réglés sur les vidéos de validation.
 
 ## 5. Données
-- **Validation** : 8 vidéos libres de Mixkit, 7 personnes (voir `data/SOURCES.md`).
-- **Test : À COMPLÉTER** avec les vidéos filmées par le binôme (nombre, personnes, lieu,
-  caméra, accord des personnes filmées).
-
-Validation et test sont séparés **par personne** pour éviter les fuites de données.
+- **Validation** : 16 vidéos Mixkit, environ 13 personnes, utilisées pour régler les seuils.
+- **Test** : 4 autres vidéos Mixkit (3 push-up, 1 squat), 4 personnes, jamais utilisées pour
+  régler. Aucune nouvelle vidéo de curl adaptée n'a été trouvée.
+- Sources et licences : `data/SOURCES.md`. Répétitions comptées à la main avant de lancer
+  l'application, sur une image toutes les 0,4 s.
+- **À COMPLÉTER** : vidéos filmées par le binôme (demandées par le cahier des charges, §4.4),
+  avec lieu, caméra et accord des personnes filmées.
 
 ## 6. Expérimentations et résultats
 Mesures : erreur moyenne de comptage (MAE), pourcentage de vidéos au comptage exact,
 pourcentage d'exercices reconnus. Baseline : la même méthode **sans lissage**.
 
-### Validation (8 vidéos Mixkit)
+### Première version : échec de généralisation
+Réglée sur 8 vidéos (comptage exact : 62,5 %), la première version n'a compté juste que
+**1 vidéo sur 6** sur des vidéos nouvelles (`resultats/test_v1/`). Causes et corrections :
 
-| Version | MAE | Comptage exact | Exercice reconnu |
-|---|---|---|---|
-| Sans lissage (baseline) | 0,25 | 75 % | 87,5 % |
-| Avec lissage | 0,38 | 62,5 % | 87,5 % |
+| Cause | Correction |
+|---|---|
+| Genou qui paraît droit quand la personne n'est pas de profil | Angle du genou en 3D |
+| Hanche hors de l'image pendant un curl | Vérifier que le coude est sous l'épaule |
+| Vidéo qui commence au milieu d'un mouvement | Accepter un départ à moitié tendu |
+| Personne debout prise pour un push-up | Dos entre 55° et 125° seulement |
 
-Les seuils ont été réglés sur ces mêmes vidéos : ces chiffres sont donc optimistes.
-Sur ces 8 vidéos, le lissage n'améliore pas le comptage.
+Ces 6 vidéos ont servi à corriger : elles font maintenant partie de la validation, et un
+nouveau jeu de test a été constitué.
+
+### Version finale
+
+| Jeu | Version | MAE | Comptage exact | Exercice reconnu |
+|---|---|---|---|---|
+| Validation (16) | Sans lissage | 1,12 | 75 % | 81,2 % |
+| Validation (16) | Avec lissage | 1,12 | 75 % | 81,2 % |
+| **Test (4)** | Sans lissage | 4,25 | 50 % | 75 % |
+| **Test (4)** | **Avec lissage** | **4,00** | **75 %** | **75 %** |
+
+Avec 4 vidéos, le test donne une indication, pas une preuve. La MAE du test vient d'une seule
+vidéo (0 au lieu de 16). L'écart entre les versions avec et sans lissage tient à une répétition.
 
 ### Analyse des erreurs
-- `squat_web1` (1 au lieu de 2) : la vidéo commence au milieu du premier squat. Le compteur
-  attend d'abord la position tendue.
-- `curl_web2` (0 au lieu de 1) : le disque de la barre cache le bras, l'angle mesuré est faux.
-- `pushup_web2` (4 au lieu de 5, avec lissage seulement) : la vidéo s'arrête juste à la fin de
-  la dernière répétition, et le lissage retarde légèrement l'angle.
-
-### Test
-**À COMPLÉTER** avec `resultats/test_resume.csv` (vidéos du binôme, jamais utilisées pour régler).
+- `pushup_test1` (0 au lieu de 16) et `pushup_web4` (0 au lieu de 5) : la caméra est en biais,
+  le coude se plie vers elle ou à l'opposé, et l'angle mesuré reste presque droit.
+- `pushup_web6` (0 au lieu de 11) : push-up filmé de face, le corps n'apparaît pas allongé.
+- `curl_web2` (0 au lieu de 1) : le disque de la barre cache le bras.
+- `pushup_web5` (10 au lieu de 9) : le dernier mouvement, pour se relever, est compté.
 
 ## 7. Limites
-- La caméra doit être de profil : les angles sont calculés en 2D.
+- Push-up et curl : la caméra doit être de profil. Le squat est plus tolérant.
 - Une seule personne à la fois.
 - Un curl compte le bras le plus visible ; les bras alternés ne sont pas gérés.
 - Les conseils sont simples et ne remplacent pas un coach.

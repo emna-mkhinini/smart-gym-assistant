@@ -56,12 +56,12 @@ Une même personne ne doit pas être dans les deux splits.
 
 Les résultats sont enregistrés dans `resultats/`.
 
-Résultats de validation (8 vidéos Mixkit, seuils réglés sur ces mêmes vidéos) :
+Résultats de la version finale (avec lissage), sur des vidéos Mixkit :
 
-| Version | MAE | Comptage exact | Exercice reconnu |
+| Jeu | MAE | Comptage exact | Exercice reconnu |
 |---|---|---|---|
-| Sans lissage (baseline) | 0,25 | 75 % | 87,5 % |
-| Avec lissage (application) | 0,38 | 62,5 % | 87,5 % |
+| Validation (16 vidéos, seuils réglés dessus) | 1,12 | 75 % | 81,2 % |
+| Test (4 vidéos jamais utilisées, sans curl) | 4,00 | 75 % | 75 % |
 
 Les vidéos ne sont pas dans le dépôt : voir `data/SOURCES.md` pour les télécharger.
 Analyse des erreurs et limites : `docs/documentation.md`.

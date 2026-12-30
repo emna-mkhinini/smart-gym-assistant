@@ -1,0 +1,5 @@
+﻿fichier,exercice réel,exercice prédit,réel,compté,erreur
+pushup_test1.mp4,Push-up,Aucun,16,0,16
+pushup_test2.mp4,Push-up,Push-up,6,6,0
+pushup_test3.mp4,Push-up,Push-up,4,4,0
+squat_test1.mp4,Squat,Squat,5,5,0

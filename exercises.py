@@ -6,7 +6,7 @@ Chaque exercice a un angle principal. Une répétition = l'angle part de
 
 EXERCICES = {
     "Squat": {
-        "angle": "genou", "tendu": 160, "plie": 125, "objectif": 100,
+        "angle": "genou", "tendu": 145, "plie": 110, "objectif": 90,
         "conseil_objectif": "Descendez plus bas",
     },
     "Push-up": {
@@ -24,13 +24,17 @@ PAUSE_MAX = 0.5  # secondes : on tolère un point caché pendant quelques images
 
 def bonne_position(exercice, a):
     """Vérifie que la position du corps correspond à l'exercice (reconnaissance)."""
-    if EXERCICES[exercice]["angle"] not in a or "dos" not in a:
+    if EXERCICES[exercice]["angle"] not in a:
+        return False
+    if exercice == "Biceps curl":
+        if "dos" not in a:                                     # hanche hors de l'image :
+            return a["bras"] > 145                             # le coude reste sous l'épaule
+        return a["dos"] < 35 and a.get("genou", 180) > 125     # debout, jambes tendues
+    if "dos" not in a:
         return False
     if exercice == "Push-up":
-        return a["dos"] > 55                                   # corps allongé
-    if exercice == "Squat":
-        return a["dos"] < 65                                   # corps debout
-    return a["dos"] < 35 and a.get("genou", 180) > 145         # debout, jambes tendues
+        return 55 < a["dos"] < 125                             # corps allongé
+    return a["dos"] < 65                                       # squat : corps debout
 
 
 def erreur_posture(exercice, a):
@@ -77,7 +81,10 @@ class Compteur:
             return terminee
 
         if self.phase == "attente":    # la vidéo commence au milieu d'un mouvement
-            return None
+            if valeur < self.config["plie"] + 15:
+                return None            # trop plié : on attend la position tendue
+            self.phase = "tendu"
+            self.debut = temps
         self.angle_min = min(self.angle_min, valeur)
         if valeur <= self.config["plie"]:
             self.phase = "plie"

@@ -54,7 +54,10 @@ class TestCoach(unittest.TestCase):
                       "Biceps curl", 6, "Bien !")
 
     def test_squat_pas_assez_bas(self):
-        self.verifier(simuler("genou", 115, 3, dos=20), "Squat", 3, "Descendez plus bas")
+        self.verifier(simuler("genou", 100, 3, dos=20), "Squat", 3, "Descendez plus bas")
+
+    def test_curl_hanche_cachee(self):
+        self.verifier(simuler("coude", 40, 3, bras=170), "Biceps curl", 3, "Bien !")
 
     def test_corps_plie(self):
         self.verifier(simuler("coude", 80, 3, dos=75, corps=140), "Push-up", 3,

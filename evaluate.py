@@ -46,7 +46,7 @@ def main():
     Path("resultats").mkdir(exist_ok=True)
     resume = []
     # Baseline sans lissage, puis notre version avec lissage
-    for nom, lissage in [("sans_lissage", 1.0), ("avec_lissage", 0.6)]:
+    for nom, lissage in [("sans_lissage", 1.0), ("avec_lissage", 0.8)]:
         r = evaluer(annotations, lissage)
         r.to_csv(f"resultats/{split}_{nom}.csv", index=False, encoding="utf-8-sig")
         print(f"\n--- {nom} ---\n{r.to_string(index=False)}")
