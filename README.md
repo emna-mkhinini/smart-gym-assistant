@@ -6,6 +6,8 @@ l'exercice (**squat, push-up, biceps curl**), compte les répétitions et donne 
 
 **Réalisé par :** Emna Mkhinini et Ines Hmila. **Encadrante :** Dr. Ing. Rihab Laajili.
 
+**Vidéo de démonstration :** [voir la vidéo (1 min 26)](https://drive.google.com/file/d/1GYaMTDmK4eIx3ZUImj8DuO5TsQkVoe1R/view?usp=sharing)
+
 ## Installation (Python 3.12, Windows)
 
 ```powershell

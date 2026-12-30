@@ -74,7 +74,7 @@ Les seuils ont été réglés sur les vidéos de validation.
   régler. Aucune nouvelle vidéo de curl adaptée n'a été trouvée.
 - Sources et licences : `data/SOURCES.md`. Répétitions comptées à la main avant de lancer
   l'application, sur une image toutes les 0,4 s.
-- **Binôme** : 4 vidéos de 3 squats filmées par nous, à la maison
+- **Binôme** : 2 vidéos de 3 squats filmées par nous, à la maison : une de face, une de profil.
 
 
 ## 6. Expérimentations et résultats
