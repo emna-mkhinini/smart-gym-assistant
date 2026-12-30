@@ -8,6 +8,7 @@ import pandas as pd
 import streamlit as st
 
 from exercises import EXERCICES, Coach
+from objectif import message_objectif
 from pose import SuiviPose
 from video import analyser_image, analyser_video, redimensionner
 
@@ -16,6 +17,7 @@ st.title("🏋️ Smart Gym Assistant")
 
 source = st.sidebar.radio("Source", ["Vidéo", "Webcam"])
 exercice = st.sidebar.selectbox("Exercice", ["Automatique", *EXERCICES])
+objectif = st.sidebar.number_input("Objectif de répétitions", 1, 100, 10)
 st.sidebar.info("Filmez de profil, avec le corps entier visible et une bonne lumière.")
 
 
@@ -31,6 +33,7 @@ def afficher_bilan(repetitions):
     c1.metric("Répétitions", len(tableau))
     c2.metric("Bien exécutées", f"{bonnes} / {len(tableau)}")
     c3.metric("Durée moyenne", f"{tableau['Durée (s)'].mean():.1f} s")
+    st.info(message_objectif(len(tableau), objectif))
     for nom, nombre in tableau["Exercice"].value_counts().items():
         st.write(f"**{nom}** : {nombre} répétition(s)")
     st.dataframe(tableau, hide_index=True)
