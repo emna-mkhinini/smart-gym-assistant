@@ -21,6 +21,7 @@ l'exercice, à compter et à conseiller.
 | Angles | `angles.py` | points → angles du coude, du genou, du dos, du corps |
 | Logique métier | `exercises.py` | angles → exercice, phase, répétitions, conseils |
 | Vidéo | `video.py` | vidéo → vidéo annotée et liste des répétitions |
+| Objectif | `objectif.py` | nombre de répétitions et objectif → message du bilan |
 | Interface | `app.py` | vidéo ou webcam → affichage, bilan, export CSV |
 | Évaluation | `evaluate.py` | vidéos annotées → tableaux dans `resultats/` |
 
@@ -113,7 +114,8 @@ Détail du test (avec lissage) :
 | `pushup_test3` | 4 | 4 | Exact |
 | `squat_test1` | 5 | 5 | Exact |
 
-Les 13 tests unitaires (`tests/`) vérifient la logique avec des angles simulés.
+Les 16 tests unitaires (`tests/`) vérifient la logique : 13 avec des angles simulés et 3 pour
+le message de l'objectif.
 
 ### Nos propres vidéos
 
