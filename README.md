@@ -1,4 +1,4 @@
-# 🏋️ Smart Gym Assistant
+# Smart Gym Assistant
 
 Coach sportif virtuel (Projet semestriel 4, Sujet 5 : Landmark Tracking).
 L'application suit les points du corps dans une vidéo ou à la webcam, reconnaît
