@@ -12,6 +12,16 @@ compte ses répétitions et signale les erreurs simples, avec une seule caméra.
 Les points du corps ne sont donc pas seulement affichés : ils servent à reconnaître
 l'exercice, à compter et à conseiller.
 
+### Cadrage du projet
+- **Utilisateurs** : les personnes qui s'entraînent seules, par exemple à la maison.
+- **Scénarios** : l'utilisateur filme son exercice puis charge la vidéo, ou il utilise la webcam.
+  Il choisit un objectif, puis il consulte son bilan.
+- **Solutions existantes** : un coach corrige les mouvements, mais il n'est pas toujours
+  disponible. Une vidéo d'exercices montre le mouvement, mais elle ne voit pas l'utilisateur.
+  Notre application compte et donne un conseil simple.
+- **Faisabilité** : un PC et une caméra suffisent. MediaPipe est déjà entraîné et fonctionne
+  sans carte graphique.
+
 ## 2. Architecture
 `Vidéo / webcam → MediaPipe Pose → lissage → angles → reconnaissance + compteur → interface`
 
