@@ -156,3 +156,14 @@ profil.
 
 Pistes d'amélioration : tester plus de vidéos, surtout des curls, mesurer YOLO-Pose sur les
 mêmes vidéos et prévenir l'utilisateur quand la caméra est mal placée.
+
+## 9. Contributions
+
+| Membre | Parties publiées | Fichiers principaux |
+|---|---|---|
+| **Emna Mkhinini** | Version initiale, correction de la rotation des vidéos, évaluation, conseil sur le rythme | `pose.py`, `angles.py`, `exercises.py`, `video.py`, `evaluate.py`, `rythme.py` |
+| **Ines Hmila** | Objectif de répétitions et son test, affichage dans l'interface, guide d'utilisation | `objectif.py`, `app.py`, `docs/guide_utilisation.md` |
+
+Le détail est visible dans l'historique des commits.
+
+**Utilisation de l'IA** : le code, les tests et la documentation ont été écrits avec l'aide d'une IA.
